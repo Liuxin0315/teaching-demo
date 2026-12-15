@@ -1,38 +1,45 @@
 const search = document.querySelector('input')
-const scenes = document.querySelectorAll('aside button')
-const subjects = document.querySelectorAll('.subjects button')
-const sections = document.querySelectorAll('.list section')
-let scene = Number(location.hash.match(/^#s([0-4])$/)?.[1] || 0)
-let subject = -1
-function update() {
+const filters = document.querySelectorAll('.disciplines button')
+const scenes = document.querySelectorAll('.scene')
+
+function showFeatures(selected) {
   const term = search.value.trim().toLowerCase()
-  const all = !!term || scene === -1
+  filters.forEach(button => button.setAttribute('aria-pressed', button === selected))
   let count = 0
-  scenes.forEach((b,i) => b.setAttribute('aria-pressed', !all && scene === i))
-  subjects.forEach(b => b.setAttribute('aria-pressed', Number(b.value) === subject))
-  sections.forEach((section,i) => {
-    section.querySelector('h3').hidden = !all
-    for (const row of section.querySelectorAll('a')) {
-      row.hidden = (!all && i !== scene) ||
-        (subject !== -1 && !row.dataset.sub.includes(subject)) ||
-        !row.querySelector('strong').textContent.toLowerCase().includes(term)
-      if (!row.hidden) count++
+  for (const scene of scenes) {
+    for (const link of scene.querySelectorAll('a')) {
+      const subject = link.querySelector('small').textContent
+      const name = link.querySelector('span').textContent.toLowerCase()
+      link.hidden = !name.includes(term) || (selected !== filters[0] && !subject.includes(selected.textContent))
+      if (!link.hidden) count++
     }
-    section.hidden = !section.querySelector('a:not([hidden])')
-  })
+    scene.hidden = !scene.querySelector('a:not([hidden])')
+  }
   document.querySelector('#empty').hidden = count > 0
 }
-function selectScene(i) {
-  scene = i
-  subject = -1
+filters.forEach(button => button.onclick = () => showFeatures(button))
+search.oninput = () => showFeatures(document.querySelector('.disciplines [aria-pressed=true]'))
+document.querySelector('#reset').onclick = () => {
   search.value = ''
-  update()
+  showFeatures(filters[0])
 }
-scenes.forEach((b,i) => b.onclick = () => selectScene(i))
-subjects.forEach(b => b.onclick = () => {
-  subject = Number(b.value)
-  update()
+
+const slides = document.querySelector('.slides')
+const previous = document.querySelector('#previous')
+const next = document.querySelector('#next')
+function updatePage() {
+  const index = Math.round(slides.scrollLeft / slides.clientWidth)
+  document.querySelector('#position').value = (index + 1) + ' / ' + slides.childElementCount
+  previous.disabled = index === 0
+  next.disabled = index === slides.childElementCount - 1
+}
+previous.onclick = () => slides.scrollBy(-slides.clientWidth, 0)
+next.onclick = () => slides.scrollBy(slides.clientWidth, 0)
+slides.addEventListener('scroll', updatePage)
+slides.addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+  event.preventDefault()
+  if (event.key === 'ArrowLeft') previous.click()
+  else next.click()
 })
-search.oninput = update
-document.querySelector('#reset').onclick = () => selectScene(-1)
-update()
+updatePage()
