@@ -12,9 +12,9 @@
 </div></div>
 <div class="wrap">
 <section id="about" class="module">
-<div class="heading"><h2>项目介绍</h2><a href="framework.png">查看项目整体框架 ↗</a></div>
+<div class="heading"><h2>项目介绍</h2></div>
 <p>国家智慧教育公共服务平台汇集了大量课程、视频和习题。面对同一批资源。学生需要找到适合自己学习进度的内容。教师需要了解班级在哪些知识点上遇到了困难。</p>
-<p>项目以英语、数学、信息技术和美术为研究对象。团队研究如何从课堂互动与学习记录中识别学生的学习需求。目标是研制支持大规模个性化学习的在线教学平台。计划在 10 个代表性地级市开展示范应用。</p>
+
 <div class="themes">
 <section><h3>教学情境可感知</h3><p>采集线上和线下的教学行为。将文本、语音、图像与视频中的课堂活动对应到同一教学过程。</p><img src="perception.png" alt="线上线下教学行为与多模态数据"></section>
 <section><h3>学习主体可认知</h3><p>把学生的作答记录与教材知识点关联起来。通过多层次教育知识图谱分析知识掌握情况。</p><img src="cognition.png" alt="知识图谱中的学生、教师、资源与知识点"></section>
@@ -23,64 +23,54 @@
 <section id="catalog">
 <div class="heading"><h2>功能展示</h2><input type="search" aria-label="搜索功能名称" placeholder="搜索功能名称"></div>
 <div class="disciplines" role="group" aria-label="按学科筛选"><button aria-pressed="true">全部学科</button><button aria-pressed="false">英语</button><button aria-pressed="false">数学</button><button aria-pressed="false">信息技术</button><button aria-pressed="false">美术</button></div>
-<section class="scene" id="s0"><h3>自主学习</h3><div>
-<a href="read.html"><span>英语阅读材料推荐</span><small>英语</small></a>
-<a href="voice.html"><span>英语点读</span><small>英语</small></a>
-<a href="plan.html"><span>数学精准学（个性化学习计划）</span><small>数学</small></a>
-<a href="practice.html"><span>编程练习</span><small>信息技术</small></a>
-</div></section>
-<section class="scene" id="s1"><h3>教师备课</h3><div>
-<a href="text.html"><span>英语阅读智能生成</span><small>英语</small></a>
-<a href="quiz.html"><span>英语智能出题</span><small>英语</small></a>
-<a href="lesson.html"><span>AI生成教学设计</span><small>英语、数学、信息技术</small></a>
-<a href="tools.html"><span>备课工具</span><small>英语、数学、信息技术</small></a>
-<a href="class.html"><span>班级学情</span><small>英语、数学、信息技术</small></a>
-</div></section>
-<section class="scene" id="s2"><h3>课堂教学</h3><div>
-<a href="live.html"><span>课堂学情</span><small>英语、数学、信息技术</small></a>
-<a href="interact.html"><span>互动工具</span><small>英语、数学、信息技术</small></a>
-<a href="homework.html"><span>作业活动</span><small>英语、数学、信息技术</small></a>
-</div></section>
-<section class="scene" id="s3"><h3>双师课堂</h3><div>
-<a href="pair.html"><span>双师协同建议</span><small>英语、数学、信息技术、美术</small></a>
-<a href="group.html"><span>班级学情</span><small>英语、数学、信息技术、美术</small></a>
-<a href="joint.html"><span>课堂学情</span><small>英语、数学、信息技术、美术</small></a>
-</div></section>
-<section class="scene" id="s4"><h3>课后服务</h3><div>
-<a href="extra.html"><span>英语课外阅读材料推荐</span><small>英语</small></a>
-<a href="solve.html"><span>高中数学AI解题</span><small>数学</small></a>
-<a href="debug.html"><span>编程练习</span><small>信息技术</small></a>
-<a href="art.html"><span>美术作品评价</span><small>美术</small></a>
-</div></section>
-<p hidden id="empty">没有匹配的功能。<button id="reset">查看全部</button></p>
+<div class="matrix" tabindex="0" aria-label="功能矩阵。可左右滑动">
+<table>
+<caption>应用示范场景与典型学科</caption>
+<thead><tr><th class="diagonal"><span>学科</span><span>场景</span></th>
+<th scope="col">英语（语言类）</th><th scope="col">数学（数理类）</th><th scope="col">信息技术（技术类）</th><th scope="col">美术（艺术类）</th></tr></thead>
+<tbody id="s0"><tr><th scope="row">自主学习</th><td colspan="3"><div class="mapped"><div><a href="read.html" data-subject="英语">英语阅读材料推荐</a>　<a href="voice.html" data-subject="英语">英语点读</a></div><div><a href="plan.html" data-subject="数学">数学精准学（个性化学习计划）</a></div><div><a href="practice.html" data-subject="信息技术">编程练习</a></div></div></td><td>/</td></tr></tbody>
+<tbody id="s1"><tr><th rowspan="2" scope="rowgroup">教师备课</th><td colspan="3"><a href="lesson.html" data-subject="英语、数学、信息技术">AI生成教学设计</a>　<a href="tools.html" data-subject="英语、数学、信息技术">备课工具</a>　<a href="class.html" data-subject="英语、数学、信息技术">班级学情</a></td><td rowspan="2">/</td></tr>
+<tr><td><a href="text.html" data-subject="英语">英语阅读智能生成</a>　<a href="quiz.html" data-subject="英语">英语智能出题</a></td><td>/</td><td>/</td></tr></tbody>
+<tbody id="s2"><tr><th scope="row">课堂教学</th><td colspan="3"><a href="live.html" data-subject="英语、数学、信息技术">课堂学情</a>　<a href="interact.html" data-subject="英语、数学、信息技术">互动工具</a>　<a href="homework.html" data-subject="英语、数学、信息技术">作业活动</a></td><td>/</td></tr></tbody>
+<tbody id="s3"><tr><th scope="row">双师课堂</th><td colspan="4"><a href="pair.html" data-subject="英语、数学、信息技术、美术">双师协同建议</a>　<a href="group.html" data-subject="英语、数学、信息技术、美术">班级学情</a>　<a href="joint.html" data-subject="英语、数学、信息技术、美术">课堂学情</a></td></tr></tbody>
+<tbody id="s4"><tr><th scope="row">课后服务</th><td><a href="extra.html" data-subject="英语">英语课外阅读材料推荐</a></td><td><a href="solve.html" data-subject="数学">高中数学AI解题</a></td><td><a href="debug.html" data-subject="信息技术">编程练习</a></td><td><a href="art.html" data-subject="美术">美术作品评价</a></td></tr></tbody>
+</table></div>
+<p hidden id="empty">没有匹配的功能。<button id="reset">查看全部</button></p></section>
+<section class="module plate" id="goals">
+<div class="heading"><h2>项目目标</h2><a href="goal.webp" target="_blank" rel="noopener">查看高清原图 ↗</a></div>
+<p>项目以英语、数学、信息技术和美术为研究对象。团队研究如何从课堂互动与学习记录中识别学生的学习需求。目标是研制支持大规模个性化学习的在线教学平台。计划在 10 个代表性地级市开展示范应用。</p><a href="goal.webp" target="_blank" rel="noopener"><img loading="lazy" src="goal.webp" alt="国家智慧教育公共服务平台上的四个学科与五个教学场景"></a>
+</section>
+<section class="module plate" id="framework">
+<div class="heading"><h2>项目整体框架</h2><a href="framework.png" target="_blank" rel="noopener">查看高清原图 ↗</a></div>
+<a href="framework.png" target="_blank" rel="noopener"><img loading="lazy" src="framework.png" alt="教与学行为感知、数据管理、知识图谱、个性化学习服务和平台示范"></a>
+</section>
+<section class="module plate" id="indicators">
+<div class="heading"><h2>项目总体指标</h2><a href="indicators.webp" target="_blank" rel="noopener">查看高清原图 ↗</a></div>
+<a href="indicators.webp" target="_blank" rel="noopener"><img loading="lazy" src="indicators.webp" alt="标准规范、数据集与知识图谱、关键技术、系统与应用示范及知识产权考核指标"></a>
 </section>
 <section class="module" id="tech">
-<div class="heading"><h2>研究进展</h2><small>截至 2025 年 11 月 27 日</small></div>
+<div class="heading"><h2>研究进展</h2></div>
 <div class="pager">
 <button id="previous" disabled>← 上一页</button>
-<output id="position">1 / 17</output>
+<output id="position">1 / 13</output>
 <button id="next">下一页 →</button>
 </div>
 <div class="slides" tabindex="0" role="region" aria-label="研究进展。左右滑动或使用方向键翻页。点击图片放大">
-<a href="progress/14.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/14.webp" alt="项目总体指标"></a>
-<a href="progress/15.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/15.webp" alt="项目进度安排"></a>
-<a href="progress/16.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/16.webp" alt="里程碑一阶段进展"></a>
-<a href="progress/17.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/17.webp" alt="当前进展"></a>
-<a href="progress/18.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/18.webp" alt="数据采集和管理"></a>
-<a href="progress/19.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/19.webp" alt="多层次教育知识图谱"></a>
-<a href="progress/20.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/20.webp" alt="个性化教学服务"></a>
-<a href="progress/21.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/21.webp" alt="在线教学平台"></a>
-<a href="progress/22.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/22.webp" alt="在线教学服务优化"></a>
-<a href="progress/23.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/23.webp" alt="示范应用组织与推广"></a>
-<a href="progress/24.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/24.webp" alt="示范应用现场"></a>
-<a href="progress/25.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/25.webp" alt="示范应用统计"></a>
-<a href="progress/26.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/26.webp" alt="自主学习"></a>
-<a href="progress/27.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/27.webp" alt="教师备课"></a>
-<a href="progress/28.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/28.webp" alt="课堂教学"></a>
-<a href="progress/29.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/29.webp" alt="双师课堂"></a>
-<a href="progress/30.webp" target="_blank" rel="noopener"><img loading="lazy" width="1920" height="1136" src="progress/30.webp" alt="课后服务"></a>
+<a href="progress/18.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/18.webp" alt="数据采集和管理"></a>
+<a href="progress/19.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/19.webp" alt="多层次教育知识图谱"></a>
+<a href="progress/20.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/20.webp" alt="个性化教学服务"></a>
+<a href="progress/21.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/21.webp" alt="在线教学平台"></a>
+<a href="progress/22.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/22.webp" alt="在线教学服务优化"></a>
+<a href="progress/23.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/23.webp" alt="示范应用组织与推广"></a>
+<a href="progress/24.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/24.webp" alt="示范应用现场"></a>
+<a href="progress/25.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/25.webp" alt="示范应用统计"></a>
+<a href="progress/26.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/26.webp" alt="自主学习"></a>
+<a href="progress/27.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/27.webp" alt="教师备课"></a>
+<a href="progress/28.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/28.webp" alt="课堂教学"></a>
+<a href="progress/29.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/29.webp" alt="双师课堂"></a>
+<a href="progress/30.webp" target="_blank" rel="noopener"><img loading="lazy" width="3072" height="1818" src="progress/30.webp" alt="课后服务"></a>
 </div>
-<small>左右滑动翻页。点击图片查看高清大图。</small>
+
 </section>
 <section class="module" id="team">
 <div class="heading"><h2>项目团队</h2></div>

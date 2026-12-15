@@ -1,6 +1,6 @@
 const search = document.querySelector('input')
 const filters = document.querySelectorAll('.disciplines button')
-const scenes = document.querySelectorAll('.scene')
+const scenes = document.querySelectorAll('.matrix tbody')
 
 function showFeatures(selected) {
   const term = search.value.trim().toLowerCase()
@@ -8,8 +8,8 @@ function showFeatures(selected) {
   let count = 0
   for (const scene of scenes) {
     for (const link of scene.querySelectorAll('a')) {
-      const subject = link.querySelector('small').textContent
-      const name = link.querySelector('span').textContent.toLowerCase()
+      const subject = link.dataset.subject
+      const name = link.textContent.toLowerCase()
       link.hidden = !name.includes(term) || (selected !== filters[0] && !subject.includes(selected.textContent))
       if (!link.hidden) count++
     }

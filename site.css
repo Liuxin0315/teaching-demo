@@ -27,10 +27,6 @@ center{border-bottom:1px solid #dae1e8;padding-bottom:22px}
 article h2{font-size:22px;margin:28px 0 10px}
 article p{margin:10px 0}
 summary{cursor:pointer}
-figure{display:flex;gap:32px;margin:20px 0}
-figure div{flex:1;text-align:center;padding:20px 5px;background:#eef5fb;border-top:2px solid #195d9a;position:relative;color:#143f70}
-figure div+div:before{content:"→";position:absolute;left:-25px;top:38%}
-figure small{display:block}
 table{border-collapse:collapse;width:100%}
 th,td{padding:10px;border:1px solid #dbe3ec}
 th{background:#f2f6fa}
@@ -50,9 +46,6 @@ input{width:47%;font-size:14px}
 .row{display:grid;grid-template-columns:1fr 22px;gap:3px}
 article h1{font-size:26px}
 article h2{font-size:19px}
-figure{display:block}
-figure div{margin-bottom:26px;padding:8px}
-figure div+div:before{content:"↓";top:-31px;left:48%}
 footer .wrap{font-size:12px}
 }
 
@@ -73,12 +66,6 @@ footer .wrap{font-size:12px}
 .disciplines{display:flex;gap:28px;border-bottom:1px solid #d1ddea}
 .disciplines button{padding:6px 0 10px;border-bottom:3px solid transparent}
 .disciplines button[aria-pressed=true]{color:#07529c;border-color:#07529c;font-weight:bold}
-.scene{display:flex;border-bottom:1px solid #dbe3ec;align-items:center;padding:18px 0;scroll-margin:110px}
-.scene h3{width:15%;margin:0;color:#123f73}
-.scene div{display:flex;gap:14px 30px;flex:1;flex-wrap:wrap}
-.scene a{display:grid;color:#084d89}
-.scene a:hover span,.heading a:hover{text-decoration:underline;text-underline-offset:5px}
-.scene small{font-size:13px}
 article img,video{width:100%;display:block;margin:20px auto 8px}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;border:1px solid #dbe3ec;scrollbar-width:thin}
 .slides a{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;cursor:zoom-in}
@@ -104,10 +91,33 @@ nav{gap:13px;font-size:14px}
 .themes img{height:auto;max-height:64px}
 .heading a,.heading small{font-size:12px}
 .disciplines{justify-content:space-between;gap:0;font-size:14px}
-.scene{display:block}
-.scene h3{width:auto;margin-bottom:8px}
-.scene div{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.scene a{align-content:start;font-size:15px}
-.scene small{font-size:12px}
 nav{font-size:clamp(12px,3.6vw,14px);gap:0}
+}
+
+.plate img{display:block;width:100%;cursor:zoom-in}
+.matrix{overflow:auto}
+.matrix table{min-width:850px;table-layout:fixed;text-align:center;font:clamp(18px,1.8vw,25px)/1.55 KaiTi,STKaiti,serif;color:#262626}
+.matrix caption{font-weight:bold;padding:12px}
+.matrix th,.matrix td{border:1.5px solid #333;background:#fff;padding:9px 4px}
+.matrix .diagonal{width:14%;background:linear-gradient(to top right,transparent 49.5%,#333 50%,transparent 50.7%)}
+.diagonal span{display:block;text-align:right;margin:0 8%}
+.diagonal span+span{text-align:left}
+.mapped{display:grid;grid-template-columns:repeat(3,1fr);align-items:center}
+.matrix a{display:inline-block;font-size:.86em;text-wrap:balance}
+.matrix a:hover,.matrix a:focus-visible{color:#075ba6;text-decoration:underline}
+.matrix tbody{scroll-margin-top:160px}
+.route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 40px;margin:20px 0}
+.route section{position:relative;border:1px solid #c5daed;background:#f5faff;padding:18px;--accent:#125e9e}
+.route section:nth-child(2){--accent:#08716e;background:#f3faf9;border-color:#b8dad8}
+.route h4{color:var(--accent);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid;font-size:18px}
+.route p{margin:6px 0 0;font-size:16px;overflow-wrap:anywhere}
+.route section:first-child:after{content:"→";position:absolute;left:100%;width:40px;top:16px;text-align:center;color:#126399;font-size:22px}
+.route section:last-child{grid-column:1/-1;--accent:#103d74}
+.route section:last-child:before{content:"";position:absolute;left:23.8%;right:23.8%;height:21px;top:-45px;border:2px solid #4886ae;border-top:0}
+.route section:last-child:after{content:"↓";position:absolute;top:-25px;left:50%;transform:translateX(-50%);line-height:22px;color:#175483;font-size:26px}
+@media(max-width:760px){
+.route{grid-template-columns:1fr;gap:32px}
+.route section:last-child:before{display:none}
+.route section:first-child:after,.route section:nth-child(2):after{content:"↓";position:absolute;left:50%;transform:translateX(-50%);top:100%;line-height:32px;font-size:23px;color:#125e9e}
+.route section:last-child:after{display:none}
 }

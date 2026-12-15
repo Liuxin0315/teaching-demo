@@ -11,8 +11,17 @@
 <details><summary>查看使用过程示意</summary><ol><li>循环少执行了一次。</li><li>学生对照提示逐步记录变量值。</li><li>修改结束条件后再次运行程序。</li></ol></details>
 <small>操作截图和功能演示视频待补。</small>
 <h2 id="route">二、项目关键技术路线与集成</h2>
-<figure><div><small>数据与输入</small>错误代码</div><div><small>知识与处理</small>相似样例检索</div><div><small>应用服务</small>修复建议</div></figure>
-<small>图 1　编程练习流程示意。正式技术路线图待补。</small>
+<div class="route">
+<section><h4>数据驱动 · 数据采集/管理</h4>
+
+<p>采集学生过去的错误代码，并为每个代码匹配相应的错误类型和修复建议。</p></section>
+<section><h4>知识驱动</h4>
+
+<p>将错误代码及其修复建议整理为示例样本，并采用CodeBert对错误代码进行嵌入表示，支撑后续检索。</p></section>
+<section><h4>个性化服务</h4>
+
+<p>针对学生新编写的错误代码，通过代码嵌入表示检索出两条最接近的错误代码作为少样本示例；将错误代码和示例一同输入给大语言模型，输出针对当前错误代码的修复建议。</p></section>
+</div>
 <h2>三、技术指标达成与成果</h2>
 <table><tr><th>项目指标与成果</th><th>实测值与达成依据</th></tr><tr><td>指标 5.2 · 信息科技课后服务。</td><td>待核验</td></tr></table>
 <section class="application"><h2>四、示范应用说明</h2>
