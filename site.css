@@ -75,7 +75,20 @@ article img,video{width:100%;display:block;margin:20px auto 8px}
 .pager button:disabled{opacity:.45;cursor:default}
 .pager output{min-width:64px;text-align:center}
 @media(prefers-reduced-motion:no-preference){.slides{scroll-behavior:smooth}}
-#team{margin-bottom:48px}
+#tech{margin-bottom:48px}
+.home-nav{gap:clamp(14px,2.6vw,42px)}
+@media(max-width:1080px){
+header .wrap:has(.home-nav){display:block;padding-top:12px}
+header .wrap:has(.home-nav) .logo{justify-content:center}
+.home-nav{justify-content:space-evenly;gap:0}
+.home-nav a{line-height:44px}
+}
+@media(max-width:630px){
+.home-nav{display:flex;flex-wrap:wrap;column-gap:16px;justify-content:center}
+.home-nav a{line-height:34px;font-size:14px}
+#catalog .heading{flex-wrap:wrap;gap:10px}
+#catalog input{flex:1;min-width:120px}
+}
 .application h2{padding-bottom:60px;border-bottom:1px solid #e5ebf0}
 .overview{padding:0;list-style:none;text-align:center;color:#133e70}
 .overview li{padding:8px;background:#eef6fb}
@@ -113,7 +126,13 @@ nav{font-size:clamp(12px,3.6vw,14px);gap:0}
 .material-key{font-size:14px;color:#355574}
 .material-key:before,.matrix .has-material:before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:#075ba6;vertical-align:middle}
 .matrix .has-material{color:#07529c;font-weight:bold}
-#about>p{text-align:justify;text-indent:2em}
+.plate>p{text-align:justify;text-indent:2em}
+.plate>a{display:block;margin:22px auto 0;max-width:1024px}
+.plate .themes{margin-bottom:28px}
+.application #case:has(+ .case-video){padding-bottom:10px}
+.case-video h3{font-size:18px;color:#194d79;margin:24px 0 10px}
+.case-video video{aspect-ratio:16/9;background:#101821;margin-top:0}
+.case-video video[src="case-nankai.mp4"]{aspect-ratio:4/3}
 article video{background:#f1f5fa;aspect-ratio:16/10;object-fit:contain}
 .route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 40px;margin:20px 0}
 .route section{position:relative;border:1px solid #c5daed;background:#f5faff;padding:18px;--accent:#125e9e}
