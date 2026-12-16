@@ -77,6 +77,10 @@ article img,video{width:100%;display:block;margin:20px auto 8px}
 @media(prefers-reduced-motion:no-preference){.slides{scroll-behavior:smooth}}
 #team{margin-bottom:48px}
 .application h2{padding-bottom:60px;border-bottom:1px solid #e5ebf0}
+.overview{padding:0;list-style:none;text-align:center;color:#133e70}
+.overview li{padding:8px;background:#eef6fb}
+.overview li+li:before{content:"↓";display:block;color:#146590}
+article{overflow-wrap:anywhere}
 footer .wrap a{white-space:nowrap}
 @media(max-width:900px){
 nav{gap:13px;font-size:14px}
@@ -106,6 +110,11 @@ nav{font-size:clamp(12px,3.6vw,14px);gap:0}
 .matrix a{display:inline-block;font-size:.86em;text-wrap:balance}
 .matrix a:hover,.matrix a:focus-visible{color:#075ba6;text-decoration:underline}
 .matrix tbody{scroll-margin-top:160px}
+.material-key{font-size:14px;color:#355574}
+.material-key:before,.matrix .has-material:before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:#075ba6;vertical-align:middle}
+.matrix .has-material{color:#07529c;font-weight:bold}
+#about>p{text-align:justify;text-indent:2em}
+article video{background:#f1f5fa;aspect-ratio:16/10;object-fit:contain}
 .route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 40px;margin:20px 0}
 .route section{position:relative;border:1px solid #c5daed;background:#f5faff;padding:18px;--accent:#125e9e}
 .route section:nth-child(2){--accent:#08716e;background:#f3faf9;border-color:#b8dad8}
